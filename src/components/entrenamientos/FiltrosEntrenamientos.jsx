@@ -1,10 +1,19 @@
-import { CATEGORIAS, NIVELES } from '../../mocks/data.js'
 import { ESTILO_CATEGORIA } from '../ui/BadgeCategoria.jsx'
 
 export const TODAS = 'Todas'
 
-/** Filtros controlados: búsqueda por texto, categoría y nivel. */
-export default function FiltrosEntrenamientos({ busqueda, categoria, nivel, onCambiar }) {
+/**
+ * Filtros controlados: búsqueda por texto, categoría y nivel.
+ * Las opciones de categoría y nivel llegan desde la respuesta de la API.
+ */
+export default function FiltrosEntrenamientos({
+  busqueda,
+  categoria,
+  nivel,
+  categorias,
+  niveles,
+  onCambiar,
+}) {
   const chip = (activa) =>
     `inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 ring-inset transition-colors ${
       activa
@@ -34,7 +43,7 @@ export default function FiltrosEntrenamientos({ busqueda, categoria, nivel, onCa
             aria-label="Filtrar por nivel"
           >
             <option value={TODAS}>Todos los niveles</option>
-            {NIVELES.map((n) => (
+            {niveles.map((n) => (
               <option key={n} value={n}>
                 {n}
               </option>
@@ -47,7 +56,7 @@ export default function FiltrosEntrenamientos({ busqueda, categoria, nivel, onCa
         aria-label="Filtrar por categoría"
         className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
       >
-        {[TODAS, ...CATEGORIAS].map((c) => (
+        {[TODAS, ...categorias].map((c) => (
           <button
             key={c}
             type="button"
@@ -55,7 +64,7 @@ export default function FiltrosEntrenamientos({ busqueda, categoria, nivel, onCa
             onClick={() => onCambiar({ categoria: c })}
             className={chip(c === categoria)}
           >
-            {c !== TODAS && <span aria-hidden="true">{ESTILO_CATEGORIA[c].icono}</span>}
+            {c !== TODAS && <span aria-hidden="true">{ESTILO_CATEGORIA[c]?.icono ?? '•'}</span>}
             {c}
           </button>
         ))}

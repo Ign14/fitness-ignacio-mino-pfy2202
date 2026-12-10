@@ -12,7 +12,7 @@ module.exports = {
   collectCoverageFrom: [
     'src/**/*.{js,jsx}',
     '!src/main.jsx', // arranque del navegador (service worker), cubierto por Cypress
-    '!src/mocks/browser.js',
+    '!src/mocks/**', // backend simulado: se usa en las pruebas, pero no es código de la app
   ],
   coverageReporters: ['text', 'text-summary', 'html', 'lcov'],
   coverageThreshold: {

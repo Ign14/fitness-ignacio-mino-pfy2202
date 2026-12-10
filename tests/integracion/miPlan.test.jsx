@@ -52,9 +52,20 @@ describe('Mi plan (seguimiento)', () => {
     expect(screen.getByText('Todavía no registras sesiones completadas.')).toBeInTheDocument()
   })
 
-  test('reiniciar progreso borra plan e historial', async () => {
+  test('reiniciar progreso pide confirmación y borra plan e historial', async () => {
+    const confirmar = jest.spyOn(window, 'confirm').mockReturnValue(true)
     const { user } = renderApp('/mi-plan', { estado: { plan: [itemPlan()], sesiones: [sesion()] } })
     await user.click(screen.getByRole('button', { name: 'Reiniciar progreso' }))
+    expect(confirmar).toHaveBeenCalledWith(expect.stringMatching(/no se puede deshacer/))
     expect(screen.getByRole('heading', { name: 'Tu plan está vacío' })).toBeInTheDocument()
+    confirmar.mockRestore()
+  })
+
+  test('si el usuario cancela la confirmación no se borra nada', async () => {
+    const confirmar = jest.spyOn(window, 'confirm').mockReturnValue(false)
+    const { user } = renderApp('/mi-plan', { estado: { plan: [itemPlan()], sesiones: [sesion()] } })
+    await user.click(screen.getByRole('button', { name: 'Reiniciar progreso' }))
+    expect(screen.getByRole('heading', { name: 'Historial de sesiones (1)' })).toBeInTheDocument()
+    confirmar.mockRestore()
   })
 })

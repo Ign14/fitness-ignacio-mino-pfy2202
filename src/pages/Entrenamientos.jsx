@@ -12,6 +12,8 @@ import EncabezadoPagina from '../components/ui/EncabezadoPagina.jsx'
 import EstadoVacio from '../components/ui/EstadoVacio.jsx'
 import MensajeError from '../components/ui/MensajeError.jsx'
 
+const ORDEN_NIVELES = ['Principiante', 'Intermedio', 'Avanzado']
+
 export default function Entrenamientos() {
   const { datos, error, cargando, reintentar } = useRecurso(listarEntrenamientos, 'lista')
   const { estaEnPlan } = usePlan()
@@ -33,6 +35,14 @@ export default function Entrenamientos() {
     setParams(nuevos, { replace: true })
   }
 
+  // Opciones de filtro derivadas de los datos de la API (no de constantes del backend).
+  const opciones = useMemo(() => {
+    const lista = datos ?? []
+    const unicos = (campo) => [...new Set(lista.map((e) => e[campo]))]
+    const niveles = unicos('nivel').sort((a, b) => ORDEN_NIVELES.indexOf(a) - ORDEN_NIVELES.indexOf(b))
+    return { categorias: unicos('categoria'), niveles }
+  }, [datos])
+
   // Lista derivada: la respuesta original de la API no se modifica.
   const visibles = useMemo(() => {
     if (!datos) return []
@@ -53,7 +63,7 @@ export default function Entrenamientos() {
         descripcion="Elige una sesión para ver sus ejercicios, repeticiones y calorías estimadas."
       />
 
-      <FiltrosEntrenamientos {...filtros} onCambiar={cambiarFiltro} />
+      <FiltrosEntrenamientos {...filtros} {...opciones} onCambiar={cambiarFiltro} />
 
       <section className="mt-6" aria-label="Resultados">
         {cargando && <Cargando texto="Cargando entrenamientos…" filas={6} />}

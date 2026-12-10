@@ -26,14 +26,14 @@ Aplicación **React** para registrar y seguir planes de ejercicio. Los entrenami
 
 | Herramienta                         | Resultado                                                                        |
 | ----------------------------------- | -------------------------------------------------------------------------------- |
-| **Jest + React Testing Library**    | 62 pruebas en 11 suites, todas aprobadas                                         |
-| **Cobertura** (mínimo exigido 70 %) | **100 % sentencias · 100 % funciones · 100 % líneas** · 94,9 % ramas             |
+| **Jest + React Testing Library**    | 65 pruebas en 11 suites, todas aprobadas                                         |
+| **Cobertura** (mínimo exigido 70 %) | **100 % sentencias · 100 % funciones · 100 % líneas** · 94,4 % ramas             |
 | **MSW**                             | Mockea **todas** las integraciones (REST y GraphQL) en pruebas y en el navegador |
 | **Cypress** (mínimo 4 pruebas E2E)  | **8 pruebas E2E** en 4 archivos, todas aprobadas                                 |
 | **ESLint + Prettier**               | 0 errores, 0 advertencias en 57 archivos                                         |
 | **GitHub Actions**                  | Ejecuta lint, formato, cobertura y E2E en cada push                              |
 
-El umbral de cobertura está configurado en `jest.config.cjs` (`coverageThreshold` de 90 %): si baja, la ejecución falla.
+El umbral de cobertura está configurado en `jest.config.cjs` (`coverageThreshold` de 90 %): si baja, la ejecución falla. La cobertura se mide solo sobre el código de la app: la carpeta `src/mocks/` (backend simulado) queda fuera.
 
 ![Reporte de cobertura](docs/capturas/cobertura.png)
 
@@ -57,8 +57,10 @@ El backend se simula con **[MSW](https://mswjs.io)**. Los mismos handlers (`src/
 
 | Tipo    | Operación                              | Respuesta                                                                                                                               |
 | ------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| REST    | `GET /api/entrenamientos[?categoria=]` | `[{ id, titulo, duracionMin, categoria, nivel, resumen }]`                                                                              |
+| REST    | `GET /api/entrenamientos`              | `[{ id, titulo, duracionMin, categoria, nivel, resumen }]`                                                                              |
 | GraphQL | `query EntrenamientoDetalle($id: ID!)` | `{ entrenamiento { …, equipamiento, caloriasEstimadas, ejercicios { nombre, series, repeticiones, descansoSeg, calorias, musculo } } }` |
+
+La API GraphQL se ejecuta contra un **esquema real** (`buildSchema` + `graphql()` del paquete `graphql`): solo devuelve los campos pedidos y valida la consulta. En cada ejercicio, `calorias` son **calorías por serie**; la tabla del detalle muestra `calorias × series` y `caloriasEstimadas` es la suma de esos valores. Las opciones de los filtros (categorías y niveles) se derivan de la respuesta REST, sin importar constantes del backend. La API REST también acepta `?categoria=`, pero la app filtra en el cliente para no repetir peticiones.
 
 ```graphql
 query EntrenamientoDetalle($id: ID!) {
@@ -155,7 +157,7 @@ Luego, en GitHub: **Settings → Pages → Deploy from a branch → `gh-pages` /
 | #   | Criterio                                   | Evidencia                                                                                                                                |
 | --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Construcción y funcionamiento del frontend | REST: `api/entrenamientos.js` + `pages/Entrenamientos.jsx` · GraphQL: `pages/DetalleEntrenamiento.jsx` · seguimiento: `pages/MiPlan.jsx` |
-| 2   | Jest                                       | `jest.config.cjs`, `babel.config.cjs`, 62 pruebas en 11 suites                                                                           |
+| 2   | Jest                                       | `jest.config.cjs`, `babel.config.cjs`, 65 pruebas en 11 suites                                                                           |
 | 3   | React Testing Library                      | `tests/integracion/*` (flujos con `user-event`, consultas por rol accesible)                                                             |
 | 4   | Cobertura ≥ 70 % (90 % para CL)            | 100 % / 100 % / 100 % (Stmts / Funcs / Lines), umbral de 90 % configurado                                                                |
 | 5   | Cypress configurado                        | `cypress.config.js`, `cypress/support/e2e.js`, script `npm run e2e`, job en CI                                                           |

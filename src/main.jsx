@@ -16,14 +16,32 @@ async function iniciarBackendMock() {
   })
 }
 
-iniciarBackendMock().then(() => {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      <HashRouter>
-        <PlanProvider>
-          <App />
-        </PlanProvider>
-      </HashRouter>
-    </StrictMode>,
+const raiz = createRoot(document.getElementById('root'))
+
+iniciarBackendMock()
+  .then(() =>
+    raiz.render(
+      <StrictMode>
+        <HashRouter>
+          <PlanProvider>
+            <App />
+          </PlanProvider>
+        </HashRouter>
+      </StrictMode>,
+    ),
   )
-})
+  .catch((error) => {
+    console.error('No se pudo iniciar el backend mock (MSW):', error)
+    raiz.render(
+      <div
+        role="alert"
+        style={{ maxWidth: 560, margin: '15vh auto', padding: 24, fontFamily: 'system-ui, sans-serif' }}
+      >
+        <h1 style={{ fontSize: 22 }}>No se pudo iniciar la aplicación</h1>
+        <p>
+          Este sitio simula su backend con un Service Worker. Ábrelo desde su dirección http(s) (no como
+          archivo local) en un navegador que permita Service Workers; algunos modos privados los bloquean.
+        </p>
+      </div>,
+    )
+  })

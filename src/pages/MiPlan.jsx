@@ -12,6 +12,11 @@ export default function MiPlan() {
   const { plan, sesiones, resumen, quitarDelPlan, eliminarSesion, reiniciar } = usePlan()
   const vacio = plan.length === 0 && sesiones.length === 0
 
+  const confirmarReinicio = () => {
+    if (window.confirm('¿Borrar tu plan y todo el historial de sesiones? Esta acción no se puede deshacer.'))
+      reiniciar()
+  }
+
   return (
     <>
       <EncabezadoPagina
@@ -20,7 +25,7 @@ export default function MiPlan() {
         descripcion="Tus entrenamientos elegidos y el registro de cada sesión completada."
       >
         {!vacio && (
-          <Boton variante="peligro" onClick={reiniciar}>
+          <Boton variante="peligro" onClick={confirmarReinicio}>
             Reiniciar progreso
           </Boton>
         )}

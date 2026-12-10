@@ -40,6 +40,38 @@ describe('API de entrenamientos', () => {
     expect(detalle.caloriasEstimadas).toBe(8 * (12 + 10 + 9 + 9))
   })
 
+  test('GraphQL: el esquema devuelve solo los campos solicitados', async () => {
+    const res = await fetch('http://localhost/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query:
+          'query EntrenamientoDetalle($id: ID!) { entrenamiento(id: $id) { titulo ejercicios { nombre } } }',
+        variables: { id: '5' },
+      }),
+    })
+    const { data } = await res.json()
+    expect(data.entrenamiento).toEqual({
+      titulo: 'Core de acero',
+      ejercicios: [
+        { nombre: 'Plancha frontal' },
+        { nombre: 'Dead bug' },
+        { nombre: 'Plancha lateral' },
+        { nombre: 'Bird dog' },
+      ],
+    })
+  })
+
+  test('GraphQL: una consulta con un campo inexistente devuelve un error de validación', async () => {
+    const res = await fetch('http://localhost/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: 'query EntrenamientoDetalle { entrenamiento(id: "1") { precio } }' }),
+    })
+    const { errors } = await res.json()
+    expect(errors[0].message).toMatch(/Cannot query field "precio"/)
+  })
+
   test('la caché evita repetir peticiones ya resueltas o en curso', async () => {
     const contador = contarPeticiones()
     await Promise.all([listarEntrenamientos(), listarEntrenamientos()])

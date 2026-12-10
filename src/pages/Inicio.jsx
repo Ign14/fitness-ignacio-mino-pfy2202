@@ -41,7 +41,7 @@ export default function Inicio() {
 
       <section aria-label="Tu progreso" className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Estadistica etiqueta="Sesiones completadas" valor={resumen.sesiones} />
-        <Estadistica etiqueta="Esta semana" valor={resumen.sesionesSemana} unidad="sesiones" />
+        <Estadistica etiqueta="Últimos 7 días" valor={resumen.sesionesSemana} unidad="sesiones" />
         <Estadistica etiqueta="Tiempo total" valor={formatearMinutos(resumen.minutos)} />
         <Estadistica etiqueta="Calorías quemadas" valor={formatearNumero(resumen.calorias)} unidad="kcal" />
       </section>

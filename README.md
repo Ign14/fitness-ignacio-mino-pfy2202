@@ -133,36 +133,6 @@ Las pruebas E2E se ejecutan contra el **build de producción** (`vite preview`),
 
 ---
 
-## Uso
-
-Requisitos: **Node.js 20+**.
-
-```bash
-npm install
-npm run dev            # desarrollo → http://localhost:5173
-npm test               # pruebas unitarias
-npm run test:coverage  # pruebas + reporte de cobertura (coverage/lcov-report/index.html)
-npm run lint           # ESLint
-npm run format:check   # Prettier
-npm run e2e            # build + servidor + Cypress en modo headless
-npm run cy:open        # Cypress interactivo (con `npm run build && npm run preview` en otra terminal)
-npm run quality        # todo lo anterior en secuencia
-npm run deploy         # publica en la rama gh-pages
-```
-
-Luego, en GitHub: **Settings → Pages → Deploy from a branch → `gh-pages` / root**.
-
-## Pauta de evaluación: dónde revisar cada criterio
-
-| #   | Criterio                                   | Evidencia                                                                                                                                |
-| --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Construcción y funcionamiento del frontend | REST: `api/entrenamientos.js` + `pages/Entrenamientos.jsx` · GraphQL: `pages/DetalleEntrenamiento.jsx` · seguimiento: `pages/MiPlan.jsx` |
-| 2   | Jest                                       | `jest.config.cjs`, `babel.config.cjs`, 65 pruebas en 11 suites                                                                           |
-| 3   | React Testing Library                      | `tests/integracion/*` (flujos con `user-event`, consultas por rol accesible)                                                             |
-| 4   | Cobertura ≥ 70 % (90 % para CL)            | 100 % / 100 % / 100 % (Stmts / Funcs / Lines), umbral de 90 % configurado                                                                |
-| 5   | Cypress configurado                        | `cypress.config.js`, `cypress/support/e2e.js`, script `npm run e2e`, job en CI                                                           |
-| 6   | ≥ 4 pruebas E2E                            | 8 pruebas en 4 specs que cubren los flujos principales                                                                                   |
-
 ## Tecnologías
 
 React 19 · React Router 7 · Tailwind CSS 4 · Vite 6 · MSW 2 · GraphQL · Jest 29 · React Testing Library · Cypress 14 · ESLint 9 (react, hooks, jsx-a11y, jest, cypress) · Prettier · GitHub Actions

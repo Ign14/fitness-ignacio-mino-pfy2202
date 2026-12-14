@@ -132,6 +132,26 @@ Los errores del servidor se simulan por prueba con `server.use(...)` y `{ once: 
 Las pruebas E2E se ejecutan contra el **build de producción** (`vite preview`), con el backend mock activo.
 
 ---
+## Uso
+
+Requisitos: **Node.js 20+**.
+
+```bash
+npm ci                 # instala exactamente lo del package-lock
+npm run dev            # desarrollo → http://localhost:5173
+npm test               # pruebas unitarias
+npm run test:coverage  # pruebas + reporte de cobertura (coverage/lcov-report/index.html)
+npm run lint           # ESLint
+npm run format:check   # Prettier
+npm run e2e            # build + servidor + Cypress en modo headless
+npm run cy:open        # Cypress interactivo (con `npm run build && npm run preview` en otra terminal)
+npm run quality        # todo lo anterior en secuencia
+npm run deploy         # publica en la rama gh-pages
+```
+
+Luego, en GitHub: **Settings → Pages → Deploy from a branch → `gh-pages` / root**.
+
+---
 
 ## Tecnologías
 

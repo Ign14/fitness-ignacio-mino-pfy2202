@@ -132,6 +132,7 @@ Los errores del servidor se simulan por prueba con `server.use(...)` y `{ once: 
 Las pruebas E2E se ejecutan contra el **build de producción** (`vite preview`), con el backend mock activo.
 
 ---
+
 ## Uso
 
 Requisitos: **Node.js 20+**.
